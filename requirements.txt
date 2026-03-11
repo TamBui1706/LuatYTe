@@ -1,0 +1,41 @@
+# ============================================================
+# Hệ thống Q&A Luật Khám bệnh, Chữa bệnh 2023
+# Requirements - Python 3.10+
+# ============================================================
+
+# ── Core Web Framework ────────────────────────────────────────
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+python-multipart==0.0.9
+
+# ── AI / NLP ─────────────────────────────────────────────────
+sentence-transformers==3.0.1
+torch>=2.0.0
+transformers>=4.40.0
+tokenizers>=0.15.0
+
+# ── Vector Database ───────────────────────────────────────────
+faiss-cpu==1.8.0
+numpy>=1.26.0
+
+# ── LLM Providers ────────────────────────────────────────────
+openai>=1.52.0
+google-genai>=1.0.0
+httpx>=0.23.0
+
+# ── LangChain ────────────────────────────────────────────────
+langchain==0.2.6
+langchain-community==0.2.6
+langchain-openai==0.1.14
+langchain-google-genai==1.0.7
+langchain-huggingface==0.0.3
+
+# ── Data & Parsing ────────────────────────────────────────────
+pydantic==2.7.4
+pydantic-settings==2.3.4
+python-dotenv==1.0.1
+
+# ── Utilities ────────────────────────────────────────────────
+tqdm==4.66.4
+rich==13.7.1
+loguru==0.7.2

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ thống Q&A Luật Khám bệnh, Chữa bệnh 2023</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ── SIDEBAR ──────────────────────────────────────────────────────────── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <span class="logo-icon">⚕️</span>
+      <div>
+        <h2>LuatY-te AI</h2>
+        <p>Luật 15/2023/QH15</p>
+      </div>
+    </div>
+    <button class="sidebar-close" id="sidebarClose" title="Đóng">✕</button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <button class="nav-item active" id="navChat" onclick="switchTab('chat')">
+      <span>💬</span> Hỏi đáp
+    </button>
+    <button class="nav-item" id="navArticles" onclick="switchTab('articles')">
+      <span>📜</span> Tra cứu Điều luật
+    </button>
+    <button class="nav-item" id="navFaq" onclick="switchTab('faq')">
+      <span>❓</span> FAQ thường gặp
+    </button>
+    <button class="nav-item" id="navStats" onclick="switchTab('stats')">
+      <span>📊</span> Thống kê
+    </button>
+  </nav>
+
+  <div class="sidebar-info">
+    <div class="info-badge">
+      <span class="badge-dot"></span>
+      <span id="sysStatus">Đang kết nối…</span>
+    </div>
+    <p class="info-text">Luật Khám bệnh, Chữa bệnh<br/>Hiệu lực: 01/01/2024</p>
+  </div>
+</aside>
+
+<!-- ── OVERLAY ───────────────────────────────────────────────────────────── -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- ── MAIN ─────────────────────────────────────────────────────────────── -->
+<main class="main">
+
+  <!-- Header -->
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" onclick="openSidebar()">☰</button>
+    <h1 class="topbar-title">Hệ thống Q&A Luật Khám bệnh, Chữa bệnh 2023</h1>
+    <button class="clear-btn" onclick="clearChat()" title="Xóa lịch sử">🗑️</button>
+  </header>
+
+  <!-- ── TAB: CHAT ───────────────────────────────────────────────────── -->
+  <section class="tab-panel active" id="tab-chat">
+
+    <div class="chat-container" id="chatContainer">
+      <!-- Welcome message -->
+      <div class="message bot-message" id="welcomeMsg">
+        <div class="avatar bot-avatar">⚕️</div>
+        <div class="bubble">
+          <p><strong>Xin chào!</strong> Tôi là trợ lý AI về <strong>Luật Khám bệnh, Chữa bệnh 2023</strong> (Luật số 15/2023/QH15).</p>
+          <p>Tôi có thể giúp bạn tra cứu:</p>
+          <ul>
+            <li>🔖 Quyền và nghĩa vụ của người bệnh</li>
+            <li>🏥 Điều kiện hành nghề, giấy phép hành nghề</li>
+            <li>📋 Quy định cơ sở khám chữa bệnh</li>
+            <li>⚖️ Y đức và các hành vi bị nghiêm cấm</li>
+            <li>🚑 Quy trình cấp cứu, chuyển viện</li>
+          </ul>
+          <div class="quick-questions">
+            <p><em>Câu hỏi nhanh:</em></p>
+            <button class="quick-btn" onclick="sendQuick('Giấy phép hành nghề có thời hạn bao lâu?')">Giấy phép hành nghề có thời hạn bao lâu?</button>
+            <button class="quick-btn" onclick="sendQuick('Người bệnh có những quyền gì?')">Người bệnh có những quyền gì?</button>
+            <button class="quick-btn" onclick="sendQuick('Những hành vi nào bị nghiêm cấm trong khám chữa bệnh?')">Hành vi bị nghiêm cấm?</button>
+            <button class="quick-btn" onclick="sendQuick('Điều kiện để mở phòng khám là gì?')">Điều kiện mở phòng khám?</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input -->
+    <div class="chat-input-bar">
+      <div class="input-wrapper">
+        <textarea
+          id="questionInput"
+          placeholder="Nhập câu hỏi về Luật Khám bệnh, Chữa bệnh 2023…"
+          rows="1"
+          onkeydown="handleKey(event)"
+          oninput="autoResize(this)"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="Gửi (Enter)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </div>
+      <p class="disclaimer">
+        ⚠️ Thông tin chỉ mang tính tham khảo. Hãy tham vấn chuyên gia pháp lý cho các vấn đề quan trọng.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── TAB: ARTICLES ────────────────────────────────────────────── -->
+  <section class="tab-panel" id="tab-articles">
+    <div class="panel-header">
+      <h2>📜 Tra cứu Điều luật</h2>
+      <div class="search-bar">
+        <input type="text" id="articleSearch" placeholder="Tìm kiếm điều luật…" oninput="searchArticles()" />
+        <select id="chapterFilter" onchange="searchArticles()">
+          <option value="">Tất cả chương</option>
+        </select>
+      </div>
+    </div>
+    <div class="articles-grid" id="articlesGrid">
+      <div class="loading-spinner">⏳ Đang tải…</div>
+    </div>
+  </section>
+
+  <!-- ── TAB: FAQ ─────────────────────────────────────────────────── -->
+  <section class="tab-panel" id="tab-faq">
+    <div class="panel-header">
+      <h2>❓ Câu hỏi Thường gặp</h2>
+      <div class="search-bar">
+        <input type="text" id="faqSearch" placeholder="Tìm kiếm câu hỏi…" oninput="searchFAQs()" />
+      </div>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="loading-spinner">⏳ Đang tải…</div>
+    </div>
+  </section>
+
+  <!-- ── TAB: STATS ────────────────────────────────────────────────── -->
+  <section class="tab-panel" id="tab-stats">
+    <div class="panel-header">
+      <h2>📊 Thống kê Dataset</h2>
+    </div>
+    <div class="stats-grid" id="statsGrid">
+      <div class="loading-spinner">⏳ Đang tải…</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── ARTICLE MODAL ─────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="articleModal" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
